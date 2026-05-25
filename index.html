@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Stefano Zoia">
+    <meta property="og:title" content="Figli del Niente">
+    <meta property="og:type" content="website">
+    <title>Figli del Niente</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+    <!-- Font Awesome icons (free version)-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body id="app">
+    <div class="container">
+        <h1>Armi da fuoco</h1>
+
+        <div id="armi">
+            <div class="row text-center justify-content-evenly mt-3">
+                <div class="col-3 bg-warning-subtle py-3 border border-warning rounded">
+                    <h4>Pistola del Tuono</h4>
+                    <p>
+                        <small>
+                            <i v-for="n in tuono.attuale" class="fa-solid fa-square-full"></i>
+                            <i v-for="n in (tuono.max - tuono.attuale)" class="fa-regular fa-square-full"></i>
+                        </small></br>
+                        <span class="font-monospace">{{tuono.attuale}}/{{tuono.max}}</span>
+                    </p>
+                    <button v-if="tuono.carica" type="button" class="btn btn-danger" @click="spara('tuono')" :disabled="tuono.attuale==0">
+                        Spara <i class="fa-solid fa-burst"></i>
+                    </button>
+                    <button v-if="!tuono.carica" type="button" class="btn btn-secondary" @click="ricarica('tuono')" :disabled="tuono.attuale==0">
+                        Ricarica <i class="fa-solid fa-rotate-right"></i>
+                    </button></br>
+                    <button type="button" class="btn btn-dark mt-2" @click="caricatore('tuono')" :disabled="tuono.attuale==tuono.max">
+                        Caricatore <i class="fa-solid fa-square-plus"></i>
+                    </button>
+                </div>
+                <div class="col-3 bg-success-subtle py-3 border border-success rounded">
+                    <h4>Revolver della Serpe</h4>
+                    <p>
+                        <small>
+                            <i v-for="n in serpe.attuale" class="fa-solid fa-square-full"></i>
+                            <i v-for="n in (serpe.max - serpe.attuale)" class="fa-regular fa-square-full"></i>
+                        </small></br>
+                        <span class="font-monospace">{{serpe.attuale}}/{{serpe.max}}</span>
+                    </p>
+                    <button v-if="serpe.carica" type="button" class="btn btn-danger" @click="spara('serpe')" :disabled="serpe.attuale==0">
+                        Spara <i class="fa-solid fa-burst"></i>
+                    </button>
+                    <button v-if="!serpe.carica" type="button" class="btn btn-secondary" @click="ricarica('serpe')" :disabled="serpe.attuale==0">
+                        Ricarica <i class="fa-solid fa-rotate-right"></i>
+                    </button></br>
+                    <button type="button" class="btn btn-dark mt-2" @click="caricatore('serpe')" :disabled="serpe.attuale==serpe.max">
+                        Caricatore <i class="fa-solid fa-square-plus"></i>
+                    </button>
+                </div>
+                <div class="col-3 bg-info-subtle py-3 border border-info rounded">
+                    <h4>Moschetto della Foschia</h4>
+                    <p>
+                        <small>
+                            <i v-for="n in foschia.attuale" class="fa-solid fa-square-full"></i>
+                            <i v-for="n in (foschia.max - foschia.attuale)" class="fa-regular fa-square-full"></i>
+                        </small></br>
+                        <span class="font-monospace">{{foschia.attuale}}/{{foschia.max}}</span>
+                    </p>
+                    <button v-if="foschia.carica" type="button" class="btn btn-danger" @click="spara('foschia')" :disabled="foschia.attuale==0">
+                        Spara <i class="fa-solid fa-burst"></i>
+                    </button>
+                    <button v-if="!foschia.carica" type="button" class="btn btn-secondary" @click="ricarica('foschia')" :disabled="foschia.attuale==0">
+                        Ricarica <i class="fa-solid fa-rotate-right"></i>
+                    </button></br>
+                    <button type="button" class="btn btn-dark mt-2" @click="caricatore('foschia')" :disabled="foschia.attuale==foschia.max">
+                        Caricatore <i class="fa-solid fa-square-plus"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="row text-center justify-content-evenly mt-3">
+                <div class="col-3 bg-danger-subtle py-3 border border-danger rounded">
+                    <h4>Fucile a Leva</h4>
+                    <p>
+                        <small>
+                            <i v-for="n in leva.attuale" class="fa-solid fa-square-full"></i>
+                            <i v-for="n in (leva.max - leva.attuale)" class="fa-regular fa-square-full"></i>
+                        </small></br>
+                        <span class="font-monospace">{{leva.attuale}}/{{leva.max}}</span>
+                    </p>
+                    <button v-if="leva.carica" type="button" class="btn btn-danger" @click="spara('leva')" :disabled="leva.attuale==0">
+                        Spara <i class="fa-solid fa-burst"></i>
+                    </button>
+                    <button v-if="!leva.carica" type="button" class="btn btn-secondary" @click="ricarica('leva')" :disabled="leva.attuale==0">
+                        Ricarica <i class="fa-solid fa-rotate-right"></i>
+                    </button></br>
+                    <button type="button" class="btn btn-dark mt-2" @click="caricatore('leva')" :disabled="leva.attuale==leva.max">
+                        Caricatore <i class="fa-solid fa-square-plus"></i>
+                    </button>
+                </div>
+                <div class="col-3 bg-dark-subtle py-3 border border-dark rounded">
+                    <h4>Doppietta Corrosa</h4>
+                    <p>
+                        <small>
+                            <i v-for="n in doppietta.attuale" class="fa-solid fa-square-full"></i>
+                            <i v-for="n in (doppietta.max - doppietta.attuale)" class="fa-regular fa-square-full"></i>
+                        </small></br>
+                        <span class="font-monospace">{{doppietta.attuale}}/{{doppietta.max}}</span>
+                    </p>
+                    <button v-if="doppietta.carica" type="button" class="btn btn-danger" @click="spara('doppietta')" :disabled="doppietta.attuale==0">
+                        Spara <i class="fa-solid fa-burst"></i>
+                    </button>
+                    <button v-if="!doppietta.carica" type="button" class="btn btn-secondary" @click="ricarica('doppietta')" :disabled="doppietta.attuale==0">
+                        Ricarica <i class="fa-solid fa-rotate-right"></i>
+                    </button></br>
+                    <button type="button" class="btn btn-dark mt-2" @click="caricatore('doppietta')" :disabled="doppietta.attuale>0">
+                        Caricatore <i class="fa-solid fa-square-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    
+    
+    <script src="https://unpkg.com/vue@3.1.1/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    leva: {max: 4, attuale: 4, carica: true},
+                    serpe: {max: 6, attuale: 6, carica: true},
+                    tuono: {max: 4, attuale: 4, carica: true},
+                    doppietta: {max: 2, attuale: 2, carica: true},
+                    foschia: {max: 1, attuale: 1, carica: true},
+                }
+            },
+            methods: {
+                spara(arma){
+                    this[arma].attuale--;
+                    this[arma].carica = false;
+                },
+                ricarica(arma){
+                    this[arma].carica = true;
+                },
+                caricatore(arma){
+                    this[arma].attuale = this[arma].max;
+                    this[arma].carica = true;
+                }
+            },
+            mounted() {
+                // Initial loading
+                //this.loadSession();
+                //document.addEventListener('keydown', this.keyListener);
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
